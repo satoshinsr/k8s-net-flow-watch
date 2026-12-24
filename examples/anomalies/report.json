@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-24T15:34:26Z",
+  "summary": {
+    "ok": 5,
+    "anomaly": 2
+  },
+  "results": [
+    {
+      "area": "dns",
+      "name": "Cluster DNS answers",
+      "status": "ok",
+      "detail": "kubernetes.default.svc.cluster.local resolved to <ip-1>"
+    },
+    {
+      "area": "endpoint",
+      "name": "Demo service is reachable",
+      "status": "ok",
+      "detail": "flow-target.flow-demo.svc.cluster.local resolved to <ip-2>; port 8080 accepted a connection"
+    },
+    {
+      "area": "drift",
+      "name": "flow-demo/flow-target",
+      "status": "anomaly",
+      "detail": "ports was TCP/8080 to 8080, TCP/9091 to 9091, now TCP/8080 to 8080, TCP/9092 to 9091"
+    },
+    {
+      "area": "endpoints",
+      "name": "flow-demo/flow-target",
+      "status": "ok",
+      "detail": "1 ready"
+    },
+    {
+      "area": "drift",
+      "name": "flow-demo/smoke-extra",
+      "status": "anomaly",
+      "detail": "new Service, type ExternalName, not in the baseline"
+    },
+    {
+      "area": "egress",
+      "name": "Allowed port",
+      "status": "ok",
+      "detail": "flow-target.flow-demo.svc.cluster.local port 8080: expected open, was open"
+    },
+    {
+      "area": "egress",
+      "name": "Port the policy does not allow",
+      "status": "ok",
+      "detail": "flow-target.flow-demo.svc.cluster.local port 9091: expected blocked, no answer"
+    }
+  ]
+}

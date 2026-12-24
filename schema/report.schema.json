@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "k8s-net-flow-watch report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated", "summary", "results"],
+  "properties": {
+    "generated": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "anomaly"],
+      "properties": {"ok": {"type": "integer", "minimum": 0}, "anomaly": {"type": "integer", "minimum": 0}}
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["area", "name", "status", "detail"],
+        "properties": {
+          "area": {"enum": ["dns", "endpoint", "services", "drift", "endpoints", "egress"]},
+          "name": {"type": "string"},
+          "status": {"enum": ["ok", "anomaly"]},
+          "detail": {"type": "string"}
+        }
+      }
+    }
+  }
+}

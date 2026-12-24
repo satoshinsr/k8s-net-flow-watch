@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flow-watch
+  namespace: flow-watch
+data:
+  watch.json: |
+    {
+      "endpoints": [
+        {"name": "Cluster DNS answers", "host": "kubernetes.default.svc.cluster.local"},
+        {"name": "Demo service is reachable", "host": "flow-target.flow-demo.svc.cluster.local", "port": 8080}
+      ],
+      "namespaces": ["flow-demo"],
+      "egress": [
+        {"name": "Allowed port", "host": "flow-target.flow-demo.svc.cluster.local", "port": 8080, "expect": "open"},
+        {"name": "Port the policy does not allow", "host": "flow-target.flow-demo.svc.cluster.local", "port": 9091, "expect": "blocked"}
+      ]
+    }

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k8s-net-flow-watch"
+description = "A CronJob that watches DNS, Service drift and egress rules from inside a cluster"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+dynamic = ["version"]
+
+[tool.setuptools]
+packages = ["flowops"]
+
+[tool.setuptools.dynamic]
+version = { attr = "flowops.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "app"]

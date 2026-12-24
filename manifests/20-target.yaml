@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flow-target
+  namespace: flow-demo
+spec:
+  selector:
+    app: flow-target
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+    # This port really is listening. Only the watcher's egress policy keeps traffic away from it.
+    - name: canary
+      port: 9091
+      targetPort: 9091
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flow-target
+  namespace: flow-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flow-target
+  template:
+    metadata:
+      labels:
+        app: flow-target
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 2
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: target
+          image: k8s-flow-watch:0.1.0
+          imagePullPolicy: Never
+          command: [python, -m, flowwatch.target]
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: canary
+              containerPort: 9091
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 64Mi
